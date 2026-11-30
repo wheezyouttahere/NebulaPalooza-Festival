@@ -83,7 +83,7 @@ A bug found by this testing: after the first version of the filter script the da
 6. About 26 inline `style` attributes remain on `index.html` and `practical.html` (old content); they are not blocking.
 7. `localStorage` is per browser; saved events do not sync between devices.
 8. Fonts: system fonts only, so the headings look different on different systems.
-9. Not tested: real phones (only emulated widths), Safari and Firefox, screen readers, keyboard-only walk-through of every page.
+9. Not tested: real phones (only emulated widths), Firefox, screen readers, keyboard-only walk-through of every page.
 
 ## 5. Use of AI and how we verified it
 
@@ -96,7 +96,7 @@ How outputs were verified:
 - Data: a script compared `festival.xml` with the programme page (day, venue, performer, title) for all 60 events; differences are listed in section 4.
 - Behaviour: scripted runs in headless Chrome for the scenarios in section 3, with numbers counted and compared to the data.
 - Layout and accessibility: width measured at four sizes; axe and html-validate results are the tools' own output.
-- Our own review: we read the generated pages in the browser. - Our own review: Beksultan opened the site on a MacBook in Safari. Liliana and Gulnaz opened and checked it on Windows in Chrome. We did not test on real phones.
+- Our own review: Bexultan opened the site on a MacBook in Safari. Liliana and Gulnaz opened and checked it on Windows in Chrome. We did not test on real phones.
 
 What we accepted, changed or rejected:
 - **Rejected:** keeping the carousel (teacher feedback) and Google Fonts (external dependency).
