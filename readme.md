@@ -22,27 +22,27 @@ NebulaPalooza is a fictional festival held in Prague, June 4–6, 2026, blending
 
 ```
 /
-├── progress-03.md          # Progress report for Seminar 4
+├── project-specification.md   # Specification for the other team (Seminar 5)
+├── progress-03.md, progress-04.md
 ├── web/
-│   ├── index.html          # Home — countdown, carousel, highlights
-│   ├── programme.html      # 3-day schedule, two venue columns per day
-│   ├── performers.html     # Directory of 60+ performers + spotlights
-│   ├── practical.html      # Venues, transport, accommodation, tickets
-│   ├── custom_list.html    # My Programme — saved events
-│   ├── style.css           # Single external stylesheet (no frameworks)
-│   ├── carousel.js         # Image carousel
-│   ├── countdown.js        # Countdown to festival opening
+│   ├── index.html          # Home: countdown, highlights
+│   ├── programme.html      # 60 events, one list per day, filters (day, venue, category, search)
+│   ├── performers.html     # Directory of 60 performers
+│   ├── performers/P1-P60.html  # One profile page per performer
+│   ├── venues.html         # Letná Park and Výstaviště Praha
+│   ├── search.html         # Site search results
+│   ├── custom_list.html    # My Programme (saved events)
+│   ├── practical.html      # Transport, accommodation, tickets, contact
+│   ├── css/style.css       # Single stylesheet (no frameworks, system fonts)
+│   ├── js/                 # data.js (generated), site.js, programme.js, search.js,
+│   │                       # my-programme.js, countdown.js
 │   ├── images/
-│   └── API/
-│       ├── openapi.yaml            # OpenAPI 3.1 specification
-│       ├── transformation/*.xslt   # 7× XSLT (XML → JSON)
-│       ├── json/*.json             # 7× Static JSON API responses
-│       └── json-schema/*.json      # 7× JSON Schema files
+│   └── API/                # Static JSON API (XSLT output)
 │
 └── data/
-    ├── specification.md    # Festival concept specification
     ├── festival.xml        # Master data (60 performers, 60 events, 3 days, 2 venues)
-    └── festival.xsd        # XML Schema with pattern/enum/range restrictions
+    ├── festival.xsd        # XML Schema
+    └── specification.md    # Seminar 2 specification
 ```
 
 ---
@@ -71,7 +71,7 @@ Static JSON files generated via XSLT from `festival.xml`, described in `openapi.
 
 | Category | Requirement                                                     | Location                   |
 | -------- | --------------------------------------------------------------- | -------------------------- |
-| Context  | specification.md                                                | `data/specification.md`    |
+| Context  | specification.md                                                | `specification.md`         |
 | Context  | Well-formed XML, 3 days, 2 venues, 60 performers, 60 events     | `data/festival.xml`        |
 | HTML     | 4 mandatory pages                                               | `web/*.html`               |
 | HTML     | Semantic structure (header/nav/main/section/article/footer)     | All HTML files             |
@@ -82,21 +82,20 @@ Static JSON files generated via XSLT from `festival.xml`, described in `openapi.
 | HTML     | Required elements: section×3+, article×3+, aside, time, address | All HTML files             |
 | HTML     | Single CSS file, no frameworks                                  | `web/style.css`            |
 | API      | XSD with pattern/enum/range restrictions + comments             | `data/festival.xsd`        |
-| API      | 7× XSLT transformations                                         | `web/API/transformation/`  |
-| API      | 7× JSON outputs                                                 | `web/API/json/`            |
-| API      | 7× JSON Schema files                                            | `web/API/json-schema/`     |
-| API      | OpenAPI 3.1 (info/servers/paths/schemas/responses)              | `web/API/openapi.yaml`     |
+| API      | 7× XSLT transformations                                         | `data/API/transformation/` |
+| API      | 7× JSON outputs                                                 | `data/API/json/`           |
+| API      | 7× JSON Schema files                                            | `data/API/json-schema/`    |
+| API      | OpenAPI 3.1 (info/servers/paths/schemas/responses)              | `data/API/openapi.yaml`    |
 
 ---
 
 ## Running Locally
 
-No installation, server or build step is needed.
+1. Open `data.code-workspace` in VS Code
+2. Click **Go Live** in the status bar to start Live Server
+3. Visit `http://127.0.0.1:5500/web/index.html`
 
-1. Unzip the project.
-2. Double-click `web/index.html`. The site opens in your browser.
-
-The static JSON API files are in `web/API/json/` and can be opened directly in a browser.
+Browse API files at `http://127.0.0.1:5500/data/API/json/festival.json` etc.
 
 ---
 

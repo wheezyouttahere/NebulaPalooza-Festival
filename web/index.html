@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -17,10 +17,6 @@
     <meta
       property="og:description"
       content="A Sci-Art fusion festival in Prague — June 4–6, 2026. Live synthwave, rocket launches, science talks, and cosmic art."
-    />
-    <meta
-      property="og:image"
-      content="https://picsum.photos/seed/nebula/1200/630"
     />
     <meta property="og:type" content="website" />
 
@@ -58,21 +54,28 @@
       }
     </script>
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="home">
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header>
-      <div class="logo">Nebula<span>Palooza</span></div>
-      <nav>
-        <a href="custom_list.html">My Programme</a>
-        <a href="index.html" class="active">Home</a>
+      <a class="logo" href="index.html">Nebula<span>Palooza</span></a>
+      <nav aria-label="Main">
+        <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="programme.html">Programme</a>
         <a href="performers.html">Performers</a>
+        <a href="venues.html">Venues</a>
         <a href="practical.html">Info</a>
+        <a href="custom_list.html">My Programme<span class="badge" id="saved-count" hidden>0</span></a>
       </nav>
+      <form class="site-search" role="search" action="search.html" method="get">
+        <label class="visually-hidden" for="site-q">Search NebulaPalooza</label>
+        <input id="site-q" type="search" name="q" placeholder="Search the festival" autocomplete="off" required />
+        <button type="submit">Search</button>
+      </form>
     </header>
 
-    <main>
+    <main id="main">
       <section class="hero">
         <div class="hero-content">
           <p class="label">PRAGUE · CZECHIA · 2026</p>
@@ -104,47 +107,13 @@
           </div>
         </div>
 
-        <!-- Carousel -->
-        <div class="carousel" style="position:relative;z-index:1;">
-          <div class="carousel-track" id="carousel-track">
-
-            <div class="carousel-slide">
-              <img src="images/carousel_1.png" alt="Night drone show at Letná Park" class="carousel-img">
-              <div class="carousel-caption">
-                <div class="tag tag-pink">Visual Show</div>
-                <h3>Night Drone Shows</h3>
-                <p>Nightly at 21:30 — synchronized aerial formations over Letná Park.</p>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <img src="images/carousel_2.png" alt="Live synthwave concert" class="carousel-img">
-              <div class="carousel-caption">
-                <div class="tag tag-cyan">Music</div>
-                <h3>Live Synthwave & DJs</h3>
-                <p>Aurora Synth, Lumina Beats, Galaxy Groove and 20+ acts over three nights.</p>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <img src="images/carousel_3.png" alt="Water rocket launch" class="carousel-img">
-              <div class="carousel-caption">
-                <div class="tag">Rocketry</div>
-                <h3>Water Rocket Launch Lab</h3>
-                <p>Build and launch model rockets with certified aerospace engineers.</p>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <img src="images/carousel_4.png" alt="Cosmic painting masterclass" class="carousel-img">
-              <div class="carousel-caption">
-                <div class="tag tag-pink">Art</div>
-                <h3>Cosmic Painting Masterclasses</h3>
-                <p>Glow-in-the-dark galaxies, UV nebulae, and alien worlds — all levels welcome.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <h2 class="visually-hidden">Highlights</h2>
+        <ul class="highlights">
+          <li><article class="card"><img src="images/carousel_1.png" alt="Night drone show at Letná Park" loading="lazy" /><h3>Night Drone Shows</h3><p>Nightly at 21:30: synchronized aerial formations over Letná Park.</p><p><a href="programme.html?q=drone">See in programme<span class="visually-hidden">: Night Drone Shows</span></a></p></article></li>
+          <li><article class="card"><img src="images/carousel_2.png" alt="Live synthwave concert" loading="lazy" /><h3>Live Synthwave &amp; DJs</h3><p>Aurora Synth, Lumina Beats, Galaxy Groove and many more acts over three nights.</p><p><a href="programme.html?tag=Music">See in programme<span class="visually-hidden">: Live Synthwave &amp; DJs</span></a></p></article></li>
+          <li><article class="card"><img src="images/carousel_3.png" alt="Water rocket launch" loading="lazy" /><h3>Water Rocket Launch Lab</h3><p>Build and launch model rockets with aerospace engineers.</p><p><a href="programme.html?q=rocket">See in programme<span class="visually-hidden">: Water Rocket Launch Lab</span></a></p></article></li>
+          <li><article class="card"><img src="images/carousel_4.png" alt="Cosmic painting masterclass" loading="lazy" /><h3>Cosmic Painting Masterclasses</h3><p>Glow-in-the-dark galaxies, UV nebulae and alien worlds. All levels welcome.</p><p><a href="programme.html?tag=Art">See in programme<span class="visually-hidden">: Cosmic Painting Masterclasses</span></a></p></article></li>
+        </ul>
       </section>
 
       <!-- About -->
@@ -178,7 +147,7 @@
         <div class="grid-2">
           <article class="card">
             <div class="tag tag-cyan">Music</div>
-            <h3>Live Synthwave & DJ Sets</h3>
+            <h3>Live Synthwave &amp; DJ Sets</h3>
             <p>
               Aurora Synth, Lumina Beats, Galaxy Groove and 20+ acts perform
               across three electrifying nights at Letná Park.
@@ -244,7 +213,7 @@
           </li>
           <li class="card" style="margin-bottom: 0.8rem">
             <time datetime="2026-06-05">Friday 5 June 2026</time>
-            <h3 style="margin-top: 0.3rem">Science & Sound Day</h3>
+            <h3 style="margin-top: 0.3rem">Science &amp; Sound Day</h3>
             <p>
               Science talks · Full DJ programme at Letná · Orbit Prague Drone
               Formation
@@ -275,14 +244,18 @@
 
     <footer>
       <div class="logo">NebulaPalooza 2026</div>
+      <nav aria-label="Footer"><a href="index.html">Home</a><a href="programme.html">Programme</a><a href="performers.html">Performers</a><a href="venues.html">Venues</a><a href="practical.html">Info</a><a href="custom_list.html">My Programme</a><a href="search.html">Search</a></nav>
       <address>
         Letná Park &amp; Výstaviště Praha, Prague, Czech Republic<br />
         <a href="mailto:info@nebulapalooza.cz">info@nebulapalooza.cz</a>
       </address>
-      <p>Made by Beisembayev Bexultan, Shagieva Liliana, Gulnaz Baizhaunova, from ČZU v Praze <br> Images generated with Gemini and Nano Banana 2</p>
+      <p>Made by Beisembayev Bexultan, Shagieva Liliana, Gulnaz Baizhaunova, from ČZU v Praze<br />
+      Images generated with Gemini and Nano Banana 2</p>
     </footer>
 
-    <script src="carousel.js"></script>
-    <script src="countdown.js"></script>
+    
+    <script src="js/countdown.js"></script>
+      <script src="js/data.js"></script>
+    <script src="js/site.js"></script>
   </body>
 </html>

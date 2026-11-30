@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search – NebulaPalooza 2026</title>
+    <meta name="description" content="Search NebulaPalooza 2026 events, performers, venues and practical information." />
+    <meta property="og:title" content="Search – NebulaPalooza 2026" />
+    <meta property="og:description" content="Search NebulaPalooza 2026 events, performers, venues and practical information." />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+      <a class="logo" href="index.html">Nebula<span>Palooza</span></a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="programme.html">Programme</a>
+        <a href="performers.html">Performers</a>
+        <a href="venues.html">Venues</a>
+        <a href="practical.html">Info</a>
+        <a href="custom_list.html">My Programme<span class="badge" id="saved-count" hidden>0</span></a>
+      </nav>
+      <form class="site-search" role="search" action="search.html" method="get">
+        <label class="visually-hidden" for="site-q">Search NebulaPalooza</label>
+        <input id="site-q" type="search" name="q" placeholder="Search the festival" autocomplete="off" required />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main id="main">
+      <section>
+        <p class="label">Search</p>
+        <h1>Search results</h1>
+        <form class="search-form-large" role="search" action="search.html" method="get">
+          <label for="search-q">Search events, performers, venues and practical info</label>
+          <input id="search-q" type="search" name="q" autocomplete="off" />
+          <button type="submit">Search</button>
+        </form>
+        <p id="search-summary" role="status" aria-live="polite">Type a word, for example “drone”, “telescope” or “tickets”.</p>
+        <div id="search-results"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="logo">NebulaPalooza 2026</div>
+      <nav aria-label="Footer"><a href="index.html">Home</a><a href="programme.html">Programme</a><a href="performers.html">Performers</a><a href="venues.html">Venues</a><a href="practical.html">Info</a><a href="custom_list.html">My Programme</a><a href="search.html">Search</a></nav>
+      <address>
+        Letná Park &amp; Výstaviště Praha, Prague, Czech Republic<br />
+        <a href="mailto:info@nebulapalooza.cz">info@nebulapalooza.cz</a>
+      </address>
+      <p>Made by Beisembayev Bexultan, Shagieva Liliana, Gulnaz Baizhaunova, from ČZU v Praze<br />
+      Images generated with Gemini and Nano Banana 2</p>
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/search.js"></script>
+  </body>
+</html>

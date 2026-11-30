@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -17,10 +17,6 @@
     <meta
       property="og:description"
       content="Venue maps, transport, accommodation and ticketing for NebulaPalooza 2026 in Prague, June 4–6."
-    />
-    <meta
-      property="og:image"
-      content="https://picsum.photos/seed/practical/1200/630"
     />
 
     <!-- JSON-LD: Places -->
@@ -65,21 +61,28 @@
       ]
     </script>
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header>
-      <div class="logo">Nebula<span>Palooza</span></div>
-      <nav>
-        <a href="custom_list.html">My Programme</a>
+      <a class="logo" href="index.html">Nebula<span>Palooza</span></a>
+      <nav aria-label="Main">
         <a href="index.html">Home</a>
         <a href="programme.html">Programme</a>
         <a href="performers.html">Performers</a>
-        <a href="practical.html" class="active">Info</a>
+        <a href="venues.html">Venues</a>
+        <a href="practical.html" class="active" aria-current="page">Info</a>
+        <a href="custom_list.html">My Programme<span class="badge" id="saved-count" hidden>0</span></a>
       </nav>
+      <form class="site-search" role="search" action="search.html" method="get">
+        <label class="visually-hidden" for="site-q">Search NebulaPalooza</label>
+        <input id="site-q" type="search" name="q" placeholder="Search the festival" autocomplete="off" required />
+        <button type="submit">Search</button>
+      </form>
     </header>
 
-    <main>
+    <main id="main">
       <section>
         <p class="label">Getting There &amp; Around</p>
         <h1>Practical Info</h1>
@@ -164,8 +167,8 @@
           </article>
         </div>
 
-        <aside>
-          <h3>Between Venues</h3>
+        <aside aria-labelledby="aside-1">
+          <h3 id="aside-1">Between Venues</h3>
           <p>
             Letná Park and Výstaviště Praha are approximately 800 metres apart —
             a comfortable 10-minute walk through the park. A free shuttle bus
@@ -319,15 +322,15 @@
             </ul>
           </article>
         </div>
-        <aside>
-          <h3>Payment</h3>
+        <aside aria-labelledby="aside-2">
+          <h3 id="aside-2">Payment</h3>
           <p>
             Payment can be made online via our secure ticketing platform (credit/debit cards accepted) or in person at the venue box offices (cash and card, for cash, we accept both CZK and EUR).
             Tickets are non-transferable.
           </p>
         </aside>
-        <aside>
-          <h3>Children &amp; Concessions</h3>
+        <aside aria-labelledby="aside-3">
+          <h3 id="aside-3">Children &amp; Concessions</h3>
           <p>
             Children under 12 enter free when accompanied by a paying adult.
             Concession prices (students, 65+) available at the venue box office
@@ -360,11 +363,15 @@
 
     <footer>
       <div class="logo">NebulaPalooza 2026</div>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="programme.html">Programme</a>
-        <a href="performers.html">Performers</a>
-      </nav>
+      <nav aria-label="Footer"><a href="index.html">Home</a><a href="programme.html">Programme</a><a href="performers.html">Performers</a><a href="venues.html">Venues</a><a href="practical.html">Info</a><a href="custom_list.html">My Programme</a><a href="search.html">Search</a></nav>
+      <address>
+        Letná Park &amp; Výstaviště Praha, Prague, Czech Republic<br />
+        <a href="mailto:info@nebulapalooza.cz">info@nebulapalooza.cz</a>
+      </address>
+      <p>Made by Beisembayev Bexultan, Shagieva Liliana, Gulnaz Baizhaunova, from ČZU v Praze<br />
+      Images generated with Gemini and Nano Banana 2</p>
     </footer>
+      <script src="js/data.js"></script>
+    <script src="js/site.js"></script>
   </body>
 </html>
